@@ -72,8 +72,8 @@ screen is reachable and matches its design reference.
 ## Later phases
 
 Phase 3 (check-ins and plans), Phase 4 (online brain), Phase 5 (Apple Watch),
-Phase 6 (beta), Phase 7 (in-app checkout), Phase 8 (live event tracking) and
-Phase 9 (RapidSOS) are outlined in `docs/build-plan.md`. Break each into tasks
+Phase 6 (beta), Phase 7 (in-app checkout), Phase 8 (live event tracking),
+Phase 9 (RapidSOS) and Phase 10 (night-out check-in and driving-home alert) are outlined in `docs/build-plan.md`. Break each into tasks
 here when the phase before it is done.
 
 ## Landing page (remii.ai)
@@ -99,3 +99,8 @@ The page is in `landing/`. Hosting steps are in `landing/README.md`.
 - [ ] Apply to RapidSOS as a Tech Partner (developer.rapidsos.com). Ask about pricing, certification and whether a monitoring centre is required. Long lead time; Phase 9 cannot start without it
 - [ ] Storefront API access to resqme's Shopify store for Remii (Phase 7), and confirmation the store's checkout is not on the old `checkout.liquid`
 - [ ] Which hazards and countries come first for live event tracking (Phase 8), and confirm it means live emergencies near the user rather than app analytics
+- [ ] What the resqme app's connections are, and whether Remii can reach them (Phase 10 friend alerts)
+- [ ] Approve the native code Phase 10 adds: background location, motion and the place lookup
+- [ ] Android place lookup for Phase 10: Google Places (paid per lookup) or map data stored on the phone
+- [ ] A lawyer and a named reviewer check the "Good to drive home?" wording and the terms. Remii is not a sobriety test
+- [ ] A missed night-out check-in: remind once and stay quiet (current design), or tell a friend

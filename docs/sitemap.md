@@ -1,6 +1,6 @@
 # Remii app sitemap
 
-Version 0.2, 20 November 2026. Covers the React Native phone app (iOS and Android) and the native Apple Watch app.
+Version 0.3, 22 December 2026. Covers the React Native phone app (iOS and Android) and the native Apple Watch app.
 
 Legend: **[M]** mocked up on the design canvas, **[ ]** not yet designed, *(offline)* works with no connection, *(online)* needs a connection.
 
@@ -16,6 +16,7 @@ Route names are the paths the app's router will use (Expo Router file names).
 | --- | --- | --- | --- |
 | `/welcome` | Welcome | Remii introduces itself; what it does and does not do | [ ] |
 | `/welcome/permissions` | Permissions | Notifications (for check-ins), microphone, location; each explained and skippable | [ ] |
+| `/welcome/night-out` | Night-out check-in | Offers the check-in before driving home: what it uses, a friends switch, Turn on or Not now. Turn on leads to the phone's own location and motion prompts *(Phase 10)* | [M] First run — night-out check-in |
 | `/welcome/model` | Offline setup | Checks the phone, downloads the on-device model over Wi-Fi, shows progress | [ ] |
 | `/welcome/contacts` | Emergency contacts | Add one or more people Remii may text in an emergency | [ ] |
 | `/welcome/household` | About you | Household, vehicle, region; all optional, stored on the phone | [ ] |
@@ -118,6 +119,7 @@ Route names are the paths the app's router will use (Expo Router file names).
 | `/settings/permissions` | Permissions | Notifications, microphone, location, contacts | [ ] |
 | `/settings/connected-apps` | Connected apps | Apps Remii may act in *(online)* | [ ] |
 | `/settings/notifications` | Check-ins and alerts | Quiet hours, missed check-in behaviour | [ ] |
+| `/settings/night-out` | Night-out check-in | On or off, places that count, ask-after time, only when I drove there, places to skip, friends and how each is told, time to cancel, erase visits *(Phase 10)* | [M] Settings — night-out check-in |
 | `/settings/appearance` | Appearance | Text size, light and dark | [ ] |
 | `/settings/voice` | Voice | Remii's voice and read-aloud speed | [ ] |
 | `/settings/privacy` | Privacy and data | What stays on the phone, what goes online, erase everything | [ ] |
@@ -133,8 +135,21 @@ Route names are the paths the app's router will use (Expo Router file names).
 | --- | --- | --- |
 | Check-in notification | "Morning. Is the power back on?" with Yes and No, plan next steps actions | [ ] |
 | Alert notification | Weather or safety alert with What to do | [ ] |
+| Night-out check-in notification | "You've been at The Signal Room for 3 hours. Good to drive home?" with Get a ride and I'm good actions *(Phase 10)* | [ ] |
+| Driving-home alert notification | "Telling Dana, Sam and Lee you're driving home" with Cancel for 10 seconds *(Phase 10)* | [ ] |
 | Home screen widget | Plan readiness and one-tap SOS | [ ] |
 | Share extension | Send a PDF or web page to Remii's library from another app | [ ] |
+
+### 1.7 Night-out check-in and driving home (Phase 10, opened from a notification)
+
+Off until the person turns it on at first run or in Settings. Place visits stay on the phone and are erased after 24 hours.
+
+| Route | Screen | Notes | Status |
+| --- | --- | --- | --- |
+| `/check-in/drive` | Good to drive home? | Shown when the person leaves a bar, club, concert or stadium after a long stay they drove to. Fixed reviewed wording, never a judgement of fitness to drive. Get a ride home, I'm good to drive, Someone else is driving, Ask again in 30 min, Don't ask here. SOS in the header *(offline)* | [M] Night-out check-in — good to drive? |
+| `/check-in/drive/ride` | Ride options | Call a contact, ask friends for a pickup, open Uber or Lyft, wait here. Saves the parking spot *(calling works offline, the rest online)* | [M] Night-out check-in — ride options |
+| `/trip/confirm` | Driving-home alert | 10-second countdown with Cancel and Send now. Shows the exact message and how each friend gets it: Remii, text message or resqme app *(online)* | [M] Driving home — 10 seconds to cancel |
+| `/trip` | Shared trip | Map, who was told, live location until arrival, Stop sharing. No questions while the car is moving. Friends get "is home" on arrival *(online)* | [M] Driving home — trip shared with friends |
 
 ---
 
@@ -152,6 +167,8 @@ Route names are the paths the app's router will use (Expo Router file names).
 | Silent alert sent | Sent time, agent's question with Yes and No, Call 911 | Silent alert, hold to send | [M] |
 | Scheduled check-in | Question with Yes and No, plan next steps | Notification | [M] |
 | Alert | Advisory text with What to do | Notification | [M] |
+| Good to drive? | Night-out check-in with Get a ride and I'm good to drive *(Phase 10)* | Notification | [M] |
+| Telling friends | 10-second countdown; Cancel or Send now *(Phase 10)* | Good to drive?, or automatic when the drive starts | [M] |
 | Offline guides | Guides stored on the watch | Scroll down from Home | [M] |
 | Complication | Remii face; tap opens Home | Watch face | [ ] |
 | Phone not reachable | Explains that only saved guides are available | Automatic | [ ] |
@@ -166,3 +183,4 @@ Route names are the paths the app's router will use (Expo Router file names).
 3a. **Can't speak.** SOS button → Emergency SOS → I can't talk → hold to send → status and chat with the safety agent. Call 911 stays one tap away on every step.
 4. **Preparing for a trip.** Briefing item → Discuss → Library → guides synced to watch → Watch, Offline guides.
 5. **Building trust.** Remii profile → About you → Memory → erase an item.
+6. **Night out.** Drive to a venue → stay 90 minutes or more → notification on leaving → Good to drive home? → Get a ride home (ride options), or I'm good to drive → 10 seconds to cancel → friends told → shared trip → home.

@@ -195,6 +195,88 @@ on the watch's Call list.
 - Should the watch be able to send on its own over cellular, or only through
   the phone?
 
+### Night-out check-in and driving-home alert (Phase 10)
+
+After a long stay at a bar, club, concert or stadium the person drove to, Remii
+asks "Good to drive home?" before they reach the car. If they turned on sharing,
+chosen friends are told when the drive starts. The check-in runs on the phone
+with no connection; telling friends needs one. Design references:
+`docs/screens/NightOut*.png`, `DriveHome*.png` and `WatchDrive*.png`.
+
+**The flow**
+
+1. **Setup.** One first-run screen explains the feature, with Turn on and Not
+   now. Turn on leads to the phone's own location and motion prompts. Accepting
+   the terms does not switch it on.
+2. **Arrive.** The phone notices a drive ending and looks up what kind of place
+   it stopped at. Four kinds count: bars, pubs and breweries; nightclubs;
+   concerts and festivals; stadiums and arenas.
+3. **Stay.** After 90 minutes there (adjustable), the check-in is armed.
+4. **Leave.** When the person walks out, phone and watch show: "You've been at
+   The Signal Room for 3 hours. Good to drive home?"
+5. **Answer.** Get a ride home, I'm good to drive, Someone else is driving, or
+   Ask again in 30 minutes. Get a ride offers a call to a contact, a pickup
+   request to friends, Uber or Lyft, and saves where the car is parked.
+6. **Drive.** With "Tell friends when I drive home" on, a 10-second countdown
+   with Cancel runs, then friends get "Cayden is driving home" and a live map.
+   Remii asks nothing while the car is moving.
+7. **Home.** Sharing stops on arrival and friends get "Cayden is home."
+
+**How the phone knows**
+
+| What Remii needs to know | How | Works offline |
+| --- | --- | --- |
+| The person drove there | Motion sensors report "in a vehicle", then walking. A connection to the person's own car makes it more certain | Yes |
+| What kind of place it is | Map place categories (Apple Maps on iPhone, Google Places on Android), looked up once on arrival, then kept | Needs a connection once |
+| How long they stayed | A geofence around the venue gives arrival and leaving times | Yes |
+| They are leaving | Leaving the geofence, or walking after a long stop | Yes |
+| The drive home has started | Motion sensors report "in a vehicle" again | Yes |
+
+What it cannot know: whether someone is fit to drive (Remii never says anyone
+is safe to drive), whether they are the driver or a passenger, and every night
+out (it misses uncategorised venues, a phone that is off, or location allowed
+only "While using"). Setup says it is a reminder, not a guarantee.
+
+`expo-location` in SDK 58 covers background location, geofences (20 at a time
+on iPhone, 100 on Android) and motion activity, including "automotive". All of
+it needs a development build. On iPhone, motion updates do not wake a closed
+app but a geofence does; on Android a closed app is not restarted by a geofence.
+Prototype the chain on real phones before fixing the design. The place lookup
+needs a small native module.
+
+**Rules**
+
+- Opt-in only. Off until the person taps Turn on and grants the phone's
+  permission. Remii must still run if they choose "While using".
+- The check-in wording is fixed, reviewed text (rule 3 in `CLAUDE.md`), not
+  written by the model, and needs a named reviewer before release.
+- Place names and times stay on the phone and are erased after 24 hours. Never
+  sent to resqme, never used for product suggestions, never shared with insurers.
+- The friend message says "driving home" and shows a live map until arrival. It
+  never names the venue or mentions drinking.
+- Each friend confirms once before they can receive alerts.
+- No questions or countdowns once the car is moving. SOS stays one tap away.
+- Any venue can be skipped for good, for people who work at one.
+- Google Play approves background location only as a core feature, with a
+  declaration form, an in-app disclosure before the permission prompt and a
+  short demo video.
+
+**How friends are told**
+
+The Remii server picks one channel per friend: Remii if they have it, then the
+resqme app, then a text.
+
+| Channel | Who gets it | What it needs |
+| --- | --- | --- |
+| Remii notification | Friends who have Remii and accepted the link | Optional sign-in, push notifications, the Remii server |
+| Text message | Any friend with a mobile number who replied YES once | A paid text-message provider and US carrier registration |
+| resqme app | The person's existing resqme connections | A way for Remii to reach that app's connections. Not yet known |
+
+**Build order.** Phase 10a is the check-in on the phone: setup, detection, the
+check-in, ride options, settings and the watch screens. No server. Phase 10b is
+the driving-home alert: friends list, the three channels and the live trip
+page. It needs the Remii server and the texting service SOS contact alerts use.
+
 ## Open decisions
 
 See "Waiting on the owner" in `TODO.md`.
@@ -212,3 +294,6 @@ See "Waiting on the owner" in `TODO.md`.
 - Shopify Checkout Kit: https://shopify.dev/docs/storefronts/mobile-next/checkout-kit
 - National Weather Service alerts API: https://www.weather.gov/documentation/services-web-api
 - USGS earthquake feeds: https://earthquake.usgs.gov/earthquakes/feed/
+- Expo SDK 58 Location (background location, geofencing, motion activity): https://docs.expo.dev/versions/v58.0.0/sdk/location.md
+- Apple, choosing the location authorization to request: https://developer.apple.com/documentation/bundleresources/choosing-the-location-services-authorization-to-request
+- Google Play, location in the background: https://support.google.com/googleplay/android-developer/answer/9799150

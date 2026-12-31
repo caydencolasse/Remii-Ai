@@ -5,7 +5,10 @@ Work from the top. One item per session. Tick an item only when
 
 Phases are described in `docs/build-plan.md`.
 
-## Demo sprint (do this first)
+## Demo sprint (replaced)
+
+Replaced on 30 December 2026 by the working app in
+`docs/superpowers/plans/2026-12-30-working-remii-app.md`. Kept for reference.
 
 Goal: a scripted, tappable demo in the iOS Simulator. Prompts are in
 `docs/demo-prompts.md`; paste them into Claude Code one at a time.
@@ -30,20 +33,20 @@ screen is reachable and matches its design reference.
 
 - [x] Expo project, theme tokens, one placeholder route per screen, tests for the route list
 - [ ] Run the app on a real iPhone and a real Android phone with Expo Go and confirm all five tabs open
-- [ ] Load the Inter font (400, 600, 700, 800) with `expo-font` and add shared `Text` components that use the sizes in `theme.ts`
-- [ ] Add an icon set and build `Icon`, `CircleButton`, `Pill` and `Chip` components to match `docs/screens/Main.png`
-- [ ] Build the shared screen header: menu button, Remii avatar and name, status pill, right-hand actions. Tapping Remii opens `/remii`
-- [ ] Replace the stock tab bar with the floating pill tab bar from the designs
-- [ ] Build Chat (`/`) as a static screen from `docs/screens/Main.png`: bubbles, step list, check-in card, composer. Hard-coded content
-- [ ] Build the product-card chat variant from `docs/screens/ChatProducts.png` as a second hard-coded conversation
-- [ ] Build Briefing (`/briefing`) from `docs/screens/Briefing.png`
-- [ ] Build Ideas (`/ideas`) from `docs/screens/Ideas.png`
-- [ ] Build Plans (`/plans`) and its create-plan bottom sheet from `Plans.png` and `PlanSheet.png`
-- [ ] Build Library (`/library`, `/library/media`) from `Library.png` and `LibraryMedia.png`
+- [x] Load the Inter font (400, 600, 700, 800) with `expo-font` and add shared `Text` components that use the sizes in `theme.ts`
+- [x] Add an icon set and build `Icon`, `CircleButton`, `Pill` and `Chip` components to match `docs/screens/Main.png`
+- [x] Build the shared screen header: menu button, Remii avatar and name, status pill, right-hand actions. Tapping Remii opens `/remii`
+- [x] Replace the stock tab bar with the floating pill tab bar from the designs
+- [x] Build Chat (`/`) as a static screen from `docs/screens/Main.png`: bubbles, step list, check-in card, composer. Hard-coded content
+- [x] Build the product-card chat variant from `docs/screens/ChatProducts.png` as a second hard-coded conversation
+- [x] Build Briefing (`/briefing`) from `docs/screens/Briefing.png`
+- [x] Build Ideas (`/ideas`) from `docs/screens/Ideas.png`
+- [x] Build Plans (`/plans`) and its create-plan bottom sheet from `Plans.png` and `PlanSheet.png`
+- [x] Build Library (`/library`, `/library/media`) from `Library.png` and `LibraryMedia.png`
 - [ ] Build the Remii profile shell and its five sub-tabs from the `Profile*.png` references, plus the edit menu (`EditMenu.png`)
-- [ ] Build Share Remii (`/remii/share`) from `Share.png`
-- [ ] Build Emergency SOS (`/sos`) from `Emergency.png`. Call 911 opens the dialer with `tel:911`
-- [ ] Build Voice (`/voice`) from `Voice.png` as a static screen
+- [x] Build Share Remii (`/remii/share`) from `Share.png`
+- [x] Build Emergency SOS (`/sos`) from `Emergency.png`. Call 911 opens the dialer with `tel:911`
+- [x] Build Voice (`/voice`) from `Voice.png` as a static screen
 - [ ] Replace the Expo placeholder app icon and splash with Remii's. Needs a 1024 x 1024 icon from the owner; `assets/remii/app-icon-256.png` is too small
 - [ ] Set `ios.bundleIdentifier` and `android.package` in `app.json`. Needs the owner's choice of identifier
 - [ ] Set up EAS and make the first development build for both platforms
@@ -51,23 +54,29 @@ screen is reachable and matches its design reference.
 ## Phase 1: offline brain
 
 - [ ] Decide the fallback on-device model and runtime with a size and speed test on two real phones. Write the result into `docs/build-plan.md`
-- [ ] Guide format: parse front matter and steps from `content/guides/*.md`, with tests
-- [ ] Local database for guides, passages, conversations and plans
+- [x] Guide format: parse front matter and steps from `content/guides/*.md`, with tests
+- [x] Local database for guides, passages, conversations and plans
 - [ ] Passage index: keyword search first, then embeddings
 - [ ] On-device model wrapper with one interface over Apple Foundation Models and the fallback model
 - [ ] Model download screen (`/welcome/model`) and offline settings (`/settings/offline`)
 - [ ] Wire Chat to the real answer route in `docs/build-plan.md`, steps 2 to 4
-- [ ] Import a PDF or note into the Library
+- [x] Import a PDF or note into the Library
 - [ ] Offline test set: 20 questions with expected guide, run in Airplane Mode
 
 ## Phase 2: safety layer
 
-- [ ] Danger-word check that routes to `/sos`
-- [ ] Emergency contacts, stored on the phone
+- [x] Danger-word check that routes to `/sos`
+- [x] Emergency contacts, stored on the phone
 - [ ] Fixed-step guide reader (`/sos/guide/[id]`), one step per screen, read aloud
-- [ ] Alert contacts by text message with location
+- [x] Alert contacts by text message with location
 - [ ] Release-build check that refuses any guide not marked `status: reviewed`
-- [ ] Disclaimers and guide source list (`/settings/about`)
+- [x] Disclaimers and guide source list (`/settings/about`)
+
+## Before launch
+
+- [ ] Turn "Confirm email" back on in Supabase and connect an email sender
+- [ ] Password reset, which needs the same email sender
+- [ ] Reviewed first-aid guides. None exist yet, so Remii says to call 911
 
 ## Later phases
 
@@ -91,7 +100,7 @@ The page is in `landing/`. Hosting steps are in `landing/README.md`.
 
 - [ ] Who reviews the safety guides (name and credential)
 - [ ] Which guides ship first, and the licence for any that are not US government material
-- [ ] Accounts or no accounts
+- [x] Accounts: yes, by email, needed only for online answers
 - [ ] How Remii makes money, which decides how product links are disclosed
 - [ ] Remi or Remii as the single spelling
 - [ ] Whether a Wear OS watch app is wanted

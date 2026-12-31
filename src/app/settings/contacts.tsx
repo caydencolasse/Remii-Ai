@@ -1,5 +1,10 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { ContactsForm } from '@/components/contacts-form';
+import { Page } from '@/components/ui';
 
-export default function SettingsContactsScreen() {
-  return <PlaceholderScreen title="Emergency contacts" route="/settings/contacts" mockup={undefined} phase={2} />;
+export default function ContactsScreen() {
+  return (
+    <Page title="Emergency contacts" intro="In an emergency, Remii opens a text to these people with your location. You press send. Saved only on this phone.">
+      <ContactsForm />
+    </Page>
+  );
 }

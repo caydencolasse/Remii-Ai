@@ -99,12 +99,11 @@ are the source of truth.
 - Connection status next to Remii's name is a Wi-Fi icon only, no text: grey
   when answering on-device, green when online.
 
-## Demo sprint
+## Working app
 
-Until the demo is done, work from `docs/demo-prompts.md`, one prompt per
-session, in order. Demo content is scripted: it lives in `src/demo/`, never
-calls a model or the network, and is not the real answer path. The rules above
-still hold.
+The scripted demo was replaced by a working app. The design is in
+`docs/superpowers/specs/` and the plan in `docs/superpowers/plans/`. Nothing in
+the app may be mocked: a feature that is not real is left out or says so.
 
 ## Code conventions
 

@@ -1,21 +1,14 @@
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 
+import { TabBar } from '@/components/tab-bar';
 import { Colors } from '@/constants/theme';
+import { useSettings } from '@/lib/store/kv';
 
-/**
- * The five main tabs. This uses the stock tab bar for now;
- * the floating pill tab bar in docs/screens is a Phase 0 task in TODO.md.
- */
 export default function TabsLayout() {
+  const { welcomed } = useSettings();
+  if (!welcomed) return <Redirect href="/welcome" />;
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: Colors.ink,
-        tabBarInactiveTintColor: Colors.textSecondary,
-        tabBarStyle: { backgroundColor: Colors.card },
-        sceneStyle: { backgroundColor: Colors.background },
-      }}>
+    <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: Colors.background } }}>
       <Tabs.Screen name="index" options={{ title: 'Chat' }} />
       <Tabs.Screen name="briefing" options={{ title: 'Briefing' }} />
       <Tabs.Screen name="ideas" options={{ title: 'Ideas' }} />

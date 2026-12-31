@@ -1,5 +1,12 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { HouseholdForm } from '@/components/household-form';
+import { Button, Page } from '@/components/ui';
+import { finishWelcome } from '@/lib/welcome';
 
 export default function WelcomeHouseholdScreen() {
-  return <PlaceholderScreen title="About you" route="/welcome/household" mockup={undefined} phase={3} />;
+  return (
+    <Page title="About you" intro="All optional, and saved only on this phone.">
+      <HouseholdForm onDone={finishWelcome} />
+      <Button kind="plain" title="Skip" onPress={finishWelcome} />
+    </Page>
+  );
 }

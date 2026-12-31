@@ -1,5 +1,6 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { MediaGrid } from '@/components/media-grid';
+import { Page } from '@/components/ui';
 
-export default function LibraryMediaScreen() {
-  return <PlaceholderScreen title="Media" route="/library/media" mockup={'docs/screens/LibraryMedia.png'} phase={1} />;
+export default function MediaScreen() {
+  return <Page title="Media"><MediaGrid /></Page>;
 }

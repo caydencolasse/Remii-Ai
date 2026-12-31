@@ -1,11 +1,10 @@
 import { router, type Href } from 'expo-router';
 import Constants from 'expo-constants';
-import {
-  AudioLines, Bell, ChevronRight, CircleAlert, CircleCheck, CircleQuestionMark, File, Lock, ShieldCheck, Sun, UserRound, Users, type LucideIcon,
-} from 'lucide-react-native';
+import { ChevronRight, CircleCheck } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, Card, Page, Row, T } from '@/components/ui';
+import type { ClayName } from '@/constants/clay-icons';
 import { Colors, Spacing } from '@/constants/theme';
 import { confirm, eraseEverything } from '@/lib/account';
 import { useLive } from '@/lib/db';
@@ -13,7 +12,7 @@ import { GUIDES } from '@/lib/guides';
 import { listContacts, listDocuments } from '@/lib/store/records';
 import { useSession } from '@/lib/supabase';
 
-type Entry = [LucideIcon, string, Href, string?];
+type Entry = [ClayName, string, Href, string?];
 
 export default function SettingsScreen() {
   const contacts = useLive(listContacts).length;
@@ -29,21 +28,21 @@ export default function SettingsScreen() {
     });
   const groups: Entry[][] = [
     [
-      [Users, 'Emergency contacts', '/settings/contacts', contacts ? `${contacts} added` : 'None added yet'],
-      [Lock, 'Permissions', '/settings/permissions'],
+      ['family', 'Emergency contacts', '/settings/contacts', contacts ? `${contacts} added` : 'None added yet'],
+      ['lock', 'Permissions', '/settings/permissions'],
     ],
     [
-      [Bell, 'Check-ins and alerts', '/settings/notifications'],
-      [Sun, 'Appearance', '/settings/appearance'],
-      [AudioLines, 'Voice', '/settings/voice'],
+      ['bell', 'Check-ins and alerts', '/settings/notifications'],
+      ['sun', 'Appearance', '/settings/appearance'],
+      ['voice', 'Voice', '/settings/voice'],
     ],
     [
-      [ShieldCheck, 'Privacy and data', '/settings/privacy', 'What stays on this phone'],
-      [CircleAlert, 'Report an issue', '/settings/report'],
-      [CircleQuestionMark, 'Help and support', '/settings/help'],
-      [File, 'About and legal', '/settings/about'],
+      ['shield', 'Privacy and data', '/settings/privacy', 'What stays on this phone'],
+      ['report', 'Report an issue', '/settings/report'],
+      ['help', 'Help and support', '/settings/help'],
+      ['info', 'About and legal', '/settings/about'],
     ],
-    [[UserRound, 'Account', '/settings/account', session ? session.user.email : 'Optional. Sign in for online answers']],
+    [['account', 'Account', '/settings/account', session ? session.user.email : 'Optional. Sign in for online answers']],
   ];
   return (
     <Page title="Settings">

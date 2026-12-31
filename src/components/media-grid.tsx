@@ -1,6 +1,5 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { ImageIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Empty } from '@/components/ui';
@@ -11,7 +10,7 @@ import { listDocuments } from '@/lib/store/records';
 
 export function MediaGrid() {
   const photos = useLive(() => listDocuments().filter((d) => d.kind === 'photo'));
-  if (!photos.length) return <Empty icon={ImageIcon} title="No photos yet" detail="Photos you send to Remii are saved here, on this phone." />;
+  if (!photos.length) return <Empty icon="photo" title="No photos yet" detail="Photos you send to Remii are saved here, on this phone." />;
   return (
     <View style={styles.grid}>
       {photos.map((p) => (

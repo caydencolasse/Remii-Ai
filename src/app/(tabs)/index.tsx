@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { ArrowUp, Camera, Clock, FileText, ImageIcon, Mic, Phone, Plus, X } from 'lucide-react-native';
+import { ArrowUp, Mic, Phone, Plus, X } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
 
@@ -123,10 +123,10 @@ export default function ChatScreen() {
       </View>
       <Sheet visible={sheet === 'attach'} onClose={() => setSheet(null)}>
         <View>
-          <Row icon={Camera} title="Take a photo" onPress={() => void attach('camera')} />
-          <Row icon={ImageIcon} title="Choose a photo" onPress={() => void attach('library')} />
-          <Row icon={FileText} title="Add a PDF or note" detail="Remii can search it with no signal" onPress={() => void attach('file')} />
-          <Row icon={Clock} title="Schedule a check-in" last onPress={() => setSheet('check-in')} />
+          <Row icon="camera" title="Take a photo" onPress={() => void attach('camera')} />
+          <Row icon="photo" title="Choose a photo" onPress={() => void attach('library')} />
+          <Row icon="document" title="Add a PDF or note" detail="Remii can search it with no signal" onPress={() => void attach('file')} />
+          <Row icon="clock" title="Schedule a check-in" last onPress={() => setSheet('check-in')} />
         </View>
       </Sheet>
       <CheckInSheet visible={sheet === 'check-in'} onClose={() => setSheet(null)} />

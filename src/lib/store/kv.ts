@@ -23,12 +23,15 @@ export type Settings = {
   quakes: boolean;
   fires: boolean;
   world: boolean;
+  /** Events near `town`. Off until the person turns it on, because the town is sent to the server. */
+  local: boolean;
+  town: string;
   planGaps: boolean;
 };
 
 const DEFAULTS: Settings = {
   welcomed: false, memory: true, shareHousehold: false, readAloud: true, voice: null, largeText: false, weather: true,
-  quakes: true, fires: true, world: true, planGaps: true,
+  quakes: true, fires: true, world: true, local: false, town: '', planGaps: true,
 };
 
 export const getSettings = (): Settings => ({ ...DEFAULTS, ...getValue<Partial<Settings>>('settings', {}) });

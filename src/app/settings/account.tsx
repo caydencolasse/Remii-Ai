@@ -19,7 +19,7 @@ export default function AccountScreen() {
   if (session === undefined) return <Page title="Account"><T color={Colors.textSecondary}>Checking</T></Page>;
   if (!session) {
     return (
-      <Page title="Account" intro="An account turns on online answers, voice and PDF reading. Your chats and files stay on this phone.">
+      <Page title="Account" intro="An account turns on online answers, voice, PDF reading and local events. Your chats and files stay on this phone.">
         <AccountForm onDone={() => router.canGoBack() && router.back()} />
       </Page>
     );

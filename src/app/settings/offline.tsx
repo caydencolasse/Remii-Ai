@@ -1,7 +1,7 @@
 import { Card, Page, T } from '@/components/ui';
 
-const WORKS = ['SOS, calling 911 and texting your contacts by SMS, if you have cell service', 'Saved guides, with read aloud', 'Finding answers in your own files and past chats', 'Plans and checklists', 'Check-in notifications', 'The last weather briefing'];
-const NEEDS = ['Written answers from the AI model', 'Talking to Remii by voice', 'Reading a PDF the first time', 'New weather, earthquake and wildfire reports', 'Product suggestions'];
+const WORKS = ['SOS, calling 911 and texting your contacts by SMS, if you have cell service', 'Saved guides, with read aloud', 'Finding answers in your own files and past chats', 'Plans and checklists', 'Check-in notifications', 'The last briefing Remii saved'];
+const NEEDS = ['Written answers from the AI model', 'Talking to Remii by voice', 'Reading a PDF the first time', 'New weather, earthquake and wildfire reports, and local events', 'Product suggestions'];
 
 export default function OfflineScreen() {
   return (

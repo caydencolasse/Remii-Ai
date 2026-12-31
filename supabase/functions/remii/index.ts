@@ -8,7 +8,9 @@
 // questions, answers, audio or files. Only a daily count per user is kept.
 import { createClient } from 'npm:@supabase/supabase-js@2.121.0';
 import { extractText, getDocumentProxy } from 'npm:unpdf@1.9.1';
-import { buildRequest, parseCatalogue, parseReply, readChatBody, readOutput, type Product } from './logic.ts';
+import {
+  buildEventsRequest, buildRequest, parseCatalogue, parseEvents, parseReply, readChatBody, readEventsBody, readOutput, readVisited, type Product,
+} from './logic.ts';
 
 const DEFAULT_MODEL = 'gpt-6.2-sol';
 const TRANSCRIBE_MODEL = 'gpt-transcribe';
@@ -16,6 +18,8 @@ const LIMITS: Record<string, { user: number; all: number }> = {
   chat: { user: 150, all: 600 },
   transcribe: { user: 100, all: 400 },
   extract: { user: 30, all: 200 },
+  // Each one runs several paid web searches, so the limit is low.
+  events: { user: 6, all: 60 },
 };
 const MAX_UPLOAD = 10 * 1024 * 1024;
 
@@ -101,6 +105,21 @@ Deno.serve(async (req) => {
       });
       const { text, sources } = readOutput(result);
       return json(200, parseReply(text, products, sources));
+    }
+
+    if (action === 'events') {
+      const body = readEventsBody(await req.json().catch(() => null));
+      if (!body) return fail(400, 'body');
+      const result = await openai('responses', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(buildEventsRequest(body, Deno.env.get('OPENAI_MODEL') || DEFAULT_MODEL)),
+      });
+      const events = parseEvents(readOutput(result).text, readVisited(result), body.today);
+      const { usage, output } = result as { usage?: { input_tokens: number; output_tokens: number }; output?: { type: string }[] };
+      // What a lookup costs. Never the town or the events.
+      console.log('events', events.length, 'searches', output?.filter((o) => o.type === 'web_search_call').length, 'tokens', usage?.input_tokens, usage?.output_tokens);
+      return json(200, { events });
     }
 
     const file = await upload(req);

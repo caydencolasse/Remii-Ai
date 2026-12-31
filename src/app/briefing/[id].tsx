@@ -9,6 +9,8 @@ import { ask } from '@/lib/ask';
 import { getWeather } from '@/lib/briefing';
 import { useLive } from '@/lib/db';
 import { getFeeds, PUBLISHER } from '@/lib/events';
+import { eventDay, getLocalEvents } from '@/lib/local-events';
+import { useSettings } from '@/lib/store/kv';
 import { formatAge, formatWhen } from '@/lib/time';
 
 /** The Weather Service wraps its lines at a fixed width. Keep only the paragraph breaks. */
@@ -19,6 +21,9 @@ export default function BriefingItemScreen() {
   const weather = useLive(getWeather);
   const feeds = useLive(getFeeds);
   const event = Object.values(feeds).flatMap((f) => f.items).find((e) => e.id === id);
+  const { town } = useSettings();
+  const nearby = useLive(() => getLocalEvents(town));
+  const local = nearby?.items.find((e) => e.id === id);
   const alert = weather?.alerts.find((a) => a.id === id);
   const source = weather ? <T variant="caption" color={Colors.textSecondary}>{`Source: ${alert?.sender || 'US National Weather Service'}, checked ${formatAge(weather.at)}`}</T> : null;
 
@@ -33,6 +38,20 @@ export default function BriefingItemScreen() {
         ))}
         {source}
         <Button icon={MessageCircle} title="Discuss" onPress={() => ask(`The forecast for ${weather.place} is: ${weather.forecast[0]?.detail} What should I get ready?`)} />
+      </Page>
+    );
+  }
+  if (local && nearby) {
+    return (
+      <Page title={local.title} intro={eventDay(local)}>
+        <Card>
+          {local.venue ? <T variant="heading">{local.venue}</T> : null}
+          <T>{local.summary}</T>
+        </Card>
+        <T color={Colors.textSecondary}>AI found this on the page below and may have misread it. Check the date, time and place there before you go.</T>
+        <T variant="caption" color={Colors.textSecondary}>{`Source: ${new URL(local.url).host.replace(/^www\./, '')}, checked ${formatAge(nearby.at)}`}</T>
+        <Button kind="light" icon={ExternalLink} title="Open the event page" onPress={() => void Linking.openURL(local.url).catch(() => undefined)} />
+        <Button icon={MessageCircle} title="Discuss" onPress={() => ask(`I might go to ${local.title} (${eventDay(local)}, ${local.venue}). What should I get ready?`)} />
       </Page>
     );
   }

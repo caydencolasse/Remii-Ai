@@ -50,9 +50,9 @@ Route names are the paths the app's router will use (Expo Router file names).
 
 | Route / state | Screen | Notes | Status |
 | --- | --- | --- | --- |
-| `/briefing` | Briefing feed | Local weather alerts, earthquakes and wildfires nearby, major disasters worldwide, items tied to the user's plans *(online, last copy kept offline)* | [M] Briefing |
+| `/briefing` | Briefing feed | Local weather alerts, earthquakes and wildfires nearby, major disasters worldwide, local events near a town the user typed (off by default), items tied to the user's plans *(online, last copy kept offline)* | [M] Briefing |
 | `/briefing/[id]` | Briefing item | Full item with sources; Discuss opens Chat with the item attached | [ ] |
-| `/briefing/settings` | What Remii watches | Region, alert types, quiet hours | [ ] |
+| `/briefing/settings` | What Remii watches | Alert types, town for local events, quiet hours | [ ] |
 
 #### Tab 3 — Ideas `/ideas`
 

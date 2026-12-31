@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Clock, CloudSun, Earth, Flame, SlidersHorizontal, SquareCheckBig, TriangleAlert, Waves, type LucideIcon } from 'lucide-react-native';
+import { CalendarDays, Clock, CloudSun, Earth, Flame, SlidersHorizontal, SquareCheckBig, TriangleAlert, Waves, type LucideIcon } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { RefreshControl } from 'react-native';
 
@@ -9,6 +9,7 @@ import { Colors } from '@/constants/theme';
 import { getWeather, planGaps, refreshBriefing, type Checked, type Refreshed } from '@/lib/briefing';
 import { useLive } from '@/lib/db';
 import { getFeeds, type EventSource, type LiveEvent } from '@/lib/events';
+import { eventDay, getLocalEvents, refreshLocalEvents } from '@/lib/local-events';
 import { useSettings } from '@/lib/store/kv';
 import { listPlans } from '@/lib/store/plans';
 import { listCheckIns } from '@/lib/store/records';
@@ -33,6 +34,31 @@ function EventItem({ event }: { event: LiveEvent }) {
   );
 }
 
+/** Events near the person's town. The lookup takes up to a minute, so it never holds up the alerts above it. */
+function LocalEvents({ town, problem, busy }: { town: string; problem: string | null; busy: boolean }) {
+  const saved = useLive(() => getLocalEvents(town));
+  return (
+    <>
+      <T variant="heading" accessibilityRole="header">{`Events near ${town}`}</T>
+      {busy ? <T variant="secondary" color={Colors.textSecondary}>Looking for events. This can take a minute.</T> : null}
+      {problem && !busy ? <T variant="secondary" color={Colors.red}>{problem}</T> : null}
+      {saved && !busy ? (
+        <T variant="caption" color={Colors.textSecondary}>
+          {saved.items.length
+            ? `Next two weeks. Found on the web by AI ${formatAge(saved.at)}. Check the event page before you go.`
+            : `I found no events with a confirmed date in the next two weeks, checked ${formatAge(saved.at)}.`}
+        </T>
+      ) : null}
+      {saved?.items.map((e) => (
+        <Item
+          key={e.id} icon={CalendarDays} title={e.title} detail={[eventDay(e), e.venue].filter(Boolean).join('. ')}
+          onPress={() => router.push({ pathname: '/briefing/[id]', params: { id: e.id } })}
+        />
+      ))}
+    </>
+  );
+}
+
 export default function BriefingScreen() {
   const settings = useSettings();
   const weather = useLive(getWeather);
@@ -42,7 +68,19 @@ export default function BriefingScreen() {
   const [result, setResult] = useState<Checked | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const town = settings.local ? settings.town : '';
+  const [local, setLocal] = useState<{ town: string; problem: string | null } | null>(null);
+  const [looking, setLooking] = useState(false);
+
+  const lookUp = async (how: 'open' | 'pull') => {
+    if (!town) return;
+    setLooking(true);
+    const problem = await refreshLocalEvents(town, how);
+    setLocal({ town, problem });
+    setLooking(false);
+  };
   const refresh = async (ask: boolean) => {
+    void lookUp('pull');
     setBusy(true);
     setResult(await refreshBriefing(ask));
     setBusy(false);
@@ -54,13 +92,21 @@ export default function BriefingScreen() {
       open = false;
     };
   }, [settings.weather, settings.quakes, settings.fires, settings.world]);
+  useEffect(() => {
+    if (!town) return;
+    let open = true;
+    void refreshLocalEvents(town, 'open').then((problem) => open && setLocal({ town, problem }));
+    return () => {
+      open = false;
+    };
+  }, [town]);
 
   const problem = !result ? null : !result.located ? 'no-location' : result.weather && result.weather !== 'ok' ? result.weather : null;
   const near = (['quakes', 'fires'] as const).filter((k) => settings[k] && feeds[k]);
   const world = settings.world ? feeds.world : undefined;
   const failed = result?.failed.filter((k) => settings[k]) ?? [];
   const alerts = settings.weather ? weather?.alerts.filter((a) => !a.ends || Date.parse(a.ends) > (weather?.at ?? 0)) ?? [] : [];
-  const nothing = !alerts.length && !near.length && !world && !failed.length && !(settings.weather && weather) && !checkIns.length && !(settings.planGaps && gaps.length) && !problem;
+  const nothing = !alerts.length && !near.length && !world && !failed.length && !(settings.weather && weather) && !checkIns.length && !(settings.planGaps && gaps.length) && !problem && !town;
   return (
     <TabPage
       title="Briefing" expression={alerts.length ? 'attention' : 'calm'}
@@ -100,6 +146,12 @@ export default function BriefingScreen() {
       ) : null}
       {checkIns.map((c) => <Item key={c.id} icon={Clock} title={c.question} detail={`Check-in, ${formatWhen(c.at)}`} onPress={() => router.push(`/check-in/${c.id}`)} />)}
       {settings.planGaps ? gaps.map((g) => <Item key={g.id} icon={SquareCheckBig} title={g.title} detail={g.detail} onPress={() => router.push(`/plans/${g.id}`)} />) : null}
+      {town ? <LocalEvents town={town} problem={local?.town === town ? local.problem : null} busy={looking || local?.town !== town} /> : (
+        <Item
+          icon={CalendarDays} title="See local events" detail="Off. Choose your town to turn it on."
+          onPress={() => router.push('/briefing/settings')}
+        />
+      )}
       {world ? (
         <>
           <T variant="heading" accessibilityRole="header">Around the world</T>

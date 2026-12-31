@@ -29,7 +29,7 @@ Nothing on screen may pretend to work. If a feature is not real, it is not shown
 
 ## Step 2, the installed app
 
-- Apple Foundation Models when the phone reports them available; otherwise Gemma, downloaded once. Both sit behind `OnDeviceModel` in `src/lib/ai/on-device.ts`. On-phone speech recognition.
+- Apple Foundation Models when the phone reports them available; otherwise Gemma, downloaded once. Both will sit behind one interface, `OnDeviceModel`, added in step 2. On-phone speech recognition.
 
 ## What leaves the phone
 

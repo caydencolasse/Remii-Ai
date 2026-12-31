@@ -31,7 +31,7 @@ function useCheckInTaps() {
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold });
-  const { largeText, welcomed } = useSettings();
+  const { largeText } = useSettings();
   const ready = loaded || error !== null;
   useCheckInTaps();
   useEffect(() => {
@@ -51,16 +51,8 @@ export default function RootLayout() {
           headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: Colors.background },
         }}>
-        <Stack.Protected guard={welcomed}>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        </Stack.Protected>
-        <Stack.Protected guard={!welcomed}>
-          <Stack.Screen name="welcome/index" options={{ headerShown: false }} />
-          <Stack.Screen name="welcome/account" />
-          <Stack.Screen name="welcome/permissions" />
-          <Stack.Screen name="welcome/contacts" />
-          <Stack.Screen name="welcome/household" />
-        </Stack.Protected>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="welcome/index" options={{ headerShown: false, animation: 'none' }} />
         <Stack.Screen name="menu" options={{ headerShown: false, animation: 'slide_from_left' }} />
         <Stack.Screen name="voice" options={{ headerShown: false, animation: 'slide_from_bottom' }} />
       </Stack>

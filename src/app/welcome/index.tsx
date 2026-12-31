@@ -6,7 +6,7 @@ import { Body } from '@/components/remii';
 import { SosButton } from '@/components/sos-button';
 import { Button, T } from '@/components/ui';
 import { Colors, Spacing } from '@/constants/theme';
-import { saveSettings } from '@/lib/store/kv';
+import { finishWelcome } from '@/lib/welcome';
 
 export default function WelcomeScreen() {
   const insets = useSafeAreaInsets();
@@ -22,7 +22,7 @@ export default function WelcomeScreen() {
         </T>
       </ScrollView>
       <Button title="Get started" onPress={() => router.push('/welcome/account')} />
-      <Button kind="plain" title="Skip setup" onPress={() => saveSettings({ welcomed: true })} />
+      <Button kind="plain" title="Skip setup" onPress={finishWelcome} />
     </View>
   );
 }

@@ -2,6 +2,8 @@
 
 Version 0.3, 22 December 2026. Covers the React Native phone app (iOS and Android) and the native Apple Watch app.
 
+**Built so far (30 December 2026):** every phone screen works except the ones listed here, which are placeholders and are not linked from the app: `/welcome/model`, `/welcome/night-out`, `/remii/approvals`, `/remii/browser`, `/remii/email`, `/sos/silent`, `/sos/silent/active`, `/settings/watch`, `/settings/connected-apps`, `/settings/night-out`, `/check-in/drive`, `/check-in/drive/ride`, `/trip`, `/trip/confirm`. The Status column below is about designs, not code.
+
 Legend: **[M]** mocked up on the design canvas, **[ ]** not yet designed, *(offline)* works with no connection, *(online)* needs a connection.
 
 Route names are the paths the app's router will use (Expo Router file names).
@@ -15,6 +17,7 @@ Route names are the paths the app's router will use (Expo Router file names).
 | Route | Screen | Purpose | Status |
 | --- | --- | --- | --- |
 | `/welcome` | Welcome | Remii introduces itself; what it does and does not do | [ ] |
+| `/welcome/account` | Your account | Create an account or sign in, for online answers; Not now skips it | [ ] |
 | `/welcome/permissions` | Permissions | Notifications (for check-ins), microphone, location; each explained and skippable | [ ] |
 | `/welcome/night-out` | Night-out check-in | Offers the check-in before driving home: what it uses, a friends switch, Turn on or Not now. Turn on leads to the phone's own location and motion prompts *(Phase 10)* | [M] First run — night-out check-in |
 | `/welcome/model` | Offline setup | Checks the phone, downloads the on-device model over Wi-Fi, shows progress | [ ] |
@@ -40,6 +43,7 @@ Route names are the paths the app's router will use (Expo Router file names).
 | `/voice` | Voice | Full-screen Remii, waveform, live transcript, mic and SOS *(offline)* | [M] Voice |
 | `/` + attach sheet | Add photo or file | Camera, photo library, file picker | [ ] |
 | `/` + check-in sheet | Schedule a check-in | Pick a time; choose whether a missed check-in alerts a contact | [ ] |
+| `/check-in/[id]` | Check-in | Answer or cancel a check-in; opened by its notification *(offline)* | [ ] |
 | `/history` | Past conversations | Opened from Search in the side menu | [ ] |
 
 #### Tab 2 — Briefing `/briefing`

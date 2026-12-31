@@ -26,12 +26,12 @@
 
 ## Tasks
 
-- [ ] **1. Server.** `supabase/migrations/*`, `supabase/functions/remii/{index,logic}.ts`. Actions `chat`, `transcribe`, `extract`, `status`, `delete_account`. Tables `usage_daily`, `issue_reports` with row-level security. Tests: `parseReply` drops unknown products and strips steps when `life_safety` is true.
-- [ ] **2. On-phone data.** `src/lib/db.ts` (schema, `useLive`), `src/lib/store/*`. Guides compiled by `scripts/build-guides.mjs` into `src/content/guides.generated.ts`; a test fails if they drift.
-- [ ] **3. Search and safety.** `src/lib/search.ts` `searchPassages(query, passages, limit)`, `src/lib/danger.ts` `checkDanger(text): 'medical' | 'vehicle' | 'fire' | 'self-harm' | null`.
-- [ ] **4. Answer route.** `src/lib/answer.ts` `answer(input, deps): Promise<Reply>`; deps injected so each branch is tested.
-- [ ] **5. Shared components**, tab bar, header.
-- [ ] **6. Chat, history, voice, SOS.**
-- [ ] **7. Plans, Briefing, Ideas, Library.**
-- [ ] **8. Welcome, account, profile, settings, menu.**
+- [x] **1. Server.** `supabase/migrations/*`, `supabase/functions/remii/{index,logic}.ts`. Actions `chat`, `transcribe`, `extract`, `status`, `delete_account`. Tables `usage_daily`, `issue_reports` with row-level security. Tests: `parseReply` drops unknown products and strips steps when `life_safety` is true.
+- [x] **2. On-phone data.** `src/lib/db.ts` (schema, `useLive`), `src/lib/store/*`. Guides compiled by `scripts/build-guides.mjs` into `src/content/guides.generated.ts`; a test fails if they drift.
+- [x] **3. Search and safety.** `src/lib/search.ts` `searchPassages(query, passages, limit)`, `src/lib/danger.ts` `checkDanger(text): 'medical' | 'vehicle' | 'fire' | 'self-harm' | null`.
+- [x] **4. Answer route.** `src/lib/answer.ts` `answer(input, deps): Promise<Reply>`; deps injected so each branch is tested.
+- [x] **5. Shared components**, tab bar, header.
+- [x] **6. Chat, history, voice, SOS.**
+- [x] **7. Plans, Briefing, Ideas, Library.**
+- [x] **8. Welcome, account, profile, settings, menu.**
 - [ ] **9. End to end:** real sign-up against the server, screenshots of each screen, `expo export` for iOS.

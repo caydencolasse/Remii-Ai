@@ -22,8 +22,9 @@ export default function SettingsScreen() {
   const erase = () =>
     confirm('Erase all Remii data?', 'Chats, plans, files, contacts, check-ins and memories on this phone are deleted for good. Your account stays.', 'Erase', () => {
       void eraseEverything().then(() => {
+        // The tabs send people to the welcome screen until setup is done.
         if (router.canDismiss()) router.dismissAll();
-        router.replace('/welcome');
+        else router.replace('/');
       });
     });
   const groups: Entry[][] = [

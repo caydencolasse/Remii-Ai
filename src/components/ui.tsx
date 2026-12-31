@@ -93,19 +93,24 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
 export function Row({ icon: Icon, title, detail, right, onPress, last }: {
   icon?: LucideIcon; title: string; detail?: string; right?: ReactNode; onPress?: () => void; last?: boolean;
 }) {
-  const body = (
-    <View style={[styles.row, !last && styles.divided]}>
+  const text = (
+    <>
       {Icon && <Icon size={20} color={Colors.ink} />}
       <View style={styles.fill}>
         <T variant="bodyStrong">{title}</T>
         {detail ? <T variant="secondary" color={Colors.textSecondary}>{detail}</T> : null}
       </View>
+    </>
+  );
+  // `right` sits beside the pressable, not in it, so screen readers can reach a button placed there.
+  return (
+    <View style={[styles.row, onPress && styles.rowTight, !last && styles.divided]}>
+      {onPress
+        ? <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.rowPress, pressed && styles.pressed]}>{text}</Pressable>
+        : text}
       {right}
     </View>
   );
-  return onPress
-    ? <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => pressed && styles.pressed}>{body}</Pressable>
-    : body;
 }
 
 export function SwitchRow({ title, detail, value, onChange, last }: {
@@ -232,6 +237,8 @@ const styles = StyleSheet.create({
   raised: { backgroundColor: Colors.card, boxShadow: '0 2px 6px rgba(22,22,22,0.08)' },
   card: { backgroundColor: Colors.card, borderRadius: Radius.card, padding: Spacing.lg, gap: Spacing.sm },
   row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingVertical: Spacing.md },
+  rowTight: { paddingVertical: 0 },
+  rowPress: { flex: 1, minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingVertical: Spacing.md },
   divided: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.line },
   field: { gap: Spacing.xs },
   input: {

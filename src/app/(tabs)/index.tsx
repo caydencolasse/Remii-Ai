@@ -29,8 +29,13 @@ export default function ChatScreen() {
   const expression = messages.at(-1)?.reply?.expression;
 
   useEffect(() => {
-    const timer = setTimeout(() => list.current?.scrollToEnd({ animated: true }), 80);
+    const timer = setTimeout(() => {
+      // A finished answer is read from its first step, so put the question at the top, not the last step.
+      if (messages.at(-1)?.role === 'user' || messages.length < 2) list.current?.scrollToEnd({ animated: true });
+      else list.current?.scrollToIndex({ index: messages.length - 2, animated: true });
+    }, 80);
     return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new message moves the list, not an edit to one
   }, [messages.length, answering]);
 
   const submit = () => {
@@ -75,6 +80,7 @@ export default function ChatScreen() {
         renderItem={({ item, index }) => <MessageView message={item} last={index === messages.length - 1} />}
         contentContainerStyle={[styles.list, !messages.length && styles.start]}
         initialNumToRender={30}
+        onScrollToIndexFailed={() => list.current?.scrollToEnd({ animated: false })}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
         ListEmptyComponent={
@@ -108,6 +114,7 @@ export default function ChatScreen() {
           placeholderTextColor={Colors.textSecondary}
           accessibilityLabel="Message Remii"
           multiline
+          rows={1}
           maxLength={4000}
         />
         {canSend

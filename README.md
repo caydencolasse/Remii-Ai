@@ -5,18 +5,23 @@ for iOS and Android, plus a native Apple Watch app.
 
 ## Run it
 
-You need Node 20 or newer.
+You need Node 22.13 or newer (the LTS version from nodejs.org).
 
 ```bash
 npm install
 npx expo start
 ```
 
-Scan the QR code with the Expo Go app on a phone. The first tab links to a list
-of every screen. All screens are placeholders at this stage.
+Sign in to the same Expo account in the terminal (`npx expo login`) and in the
+Expo Go app, put the phone on the same Wi-Fi as the computer, then scan the QR
+code with the phone's camera.
 
-Once on-device models are added (Phase 1), Expo Go stops being enough and you
-will need a development build on a real iPhone and a real Android phone.
+The app talks to the Remii server on Supabase (`supabase/`). The OpenAI key is
+a secret on that server, named `OPENAI_API_KEY`, and is never in the app. After
+editing a guide in `content/guides/`, run `node scripts/build-guides.mjs`.
+
+An AI model that runs on the phone needs an installed build, not Expo Go. Until
+then, offline answers are matching text from guides, files and past chats.
 
 ## Build it with Claude Code
 
@@ -24,8 +29,7 @@ will need a development build on a real iPhone and a real Android phone.
 claude
 ```
 
-For the demo sprint, follow `docs/demo-prompts.md`: nine prompts to paste in
-order. After that, say: `Do the next unchecked item in TODO.md.`
+Say: `Do the next unchecked item in TODO.md.`
 
 Claude Code reads `CLAUDE.md` on its own. That file holds the project rules.
 

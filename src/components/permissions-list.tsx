@@ -15,7 +15,7 @@ const LIST: Record<Key, { icon: LucideIcon; title: string; detail: string; get: 
     icon: Bell, title: 'Notifications', detail: 'So check-ins can reach you', get: notificationsAllowed, ask: requestNotifications,
   },
   location: {
-    icon: MapPin, title: 'Location', detail: 'For your SOS text and local weather alerts',
+    icon: MapPin, title: 'Location', detail: 'For your SOS text and alerts near you',
     get: async () => (await Location.getForegroundPermissionsAsync()).granted,
     ask: async () => (await Location.requestForegroundPermissionsAsync()).granted,
   },

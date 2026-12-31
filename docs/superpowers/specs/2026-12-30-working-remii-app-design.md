@@ -22,7 +22,7 @@ Nothing on screen may pretend to work. If a feature is not real, it is not shown
 - **Offline search.** Guides, imported files and past chats are searched on the phone and quoted with their source.
 - **Files.** Notes are read on the phone. PDFs go to the server once to extract text and are not kept there. Photos stay on the phone unless sent in a chat.
 - **Plans, check-ins, memory, contacts, activity.** SQLite on the phone. Check-ins are local notifications.
-- **Briefing.** National Weather Service alerts and forecast for the phone's rounded location, plus items from the person's own plans. Last copy kept, with its age.
+- **Briefing.** National Weather Service alerts and forecast for the phone's rounded location, plus items from the person's own plans. Earthquakes (USGS), wildfires (NIFC) and major world disasters (GDACS) are downloaded whole and matched to the location on the phone, so the location is not sent. Last copy kept, with its age.
 - **Products.** Read live from resqme.com's public catalogue, labelled as resqme's.
 - **SOS.** `tel:911`; a text to contacts, with location, that the person sends themselves.
 - **Voice.** Record, transcribe on the server, answer, read aloud. Needs a connection in step 1 and says so.

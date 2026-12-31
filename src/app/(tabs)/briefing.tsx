@@ -1,49 +1,66 @@
 import { router } from 'expo-router';
-import { Clock, CloudSun, SlidersHorizontal, SquareCheckBig, TriangleAlert } from 'lucide-react-native';
+import { Clock, CloudSun, Earth, Flame, SlidersHorizontal, SquareCheckBig, TriangleAlert, Waves, type LucideIcon } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { RefreshControl } from 'react-native';
 
 import { TabPage } from '@/components/tab-page';
 import { Button, Card, Empty, IconButton, Item, T } from '@/components/ui';
 import { Colors } from '@/constants/theme';
-import { getWeather, planGaps, refreshWeather, type Refreshed } from '@/lib/briefing';
+import { getWeather, planGaps, refreshBriefing, type Checked, type Refreshed } from '@/lib/briefing';
 import { useLive } from '@/lib/db';
+import { getFeeds, type EventSource, type LiveEvent } from '@/lib/events';
 import { useSettings } from '@/lib/store/kv';
 import { listPlans } from '@/lib/store/plans';
 import { listCheckIns } from '@/lib/store/records';
 import { formatAge, formatWhen } from '@/lib/time';
 
 const PROBLEM: Record<Exclude<Refreshed, 'ok'>, string> = {
-  'no-location': 'Weather alerts need your location. Remii rounds it to about half a mile before asking the US National Weather Service.',
+  'no-location': 'Alerts near you need your location. Remii rounds it to about half a mile before asking the US National Weather Service. Earthquakes and wildfires are matched on this phone.',
   'outside-us': 'Weather alerts only cover the United States for now.',
   failed: "I can't check the weather without a connection. This is the last copy I saved.",
 };
 
+const ICON: Record<EventSource, LucideIcon> = { quakes: Waves, fires: Flame, world: Earth };
+const NAME: Record<EventSource, string> = { quakes: 'earthquakes', fires: 'wildfires', world: 'worldwide disasters' };
+const QUIET = { quakes: 'No earthquakes of magnitude 2.5 or more within 200 miles', fires: 'No US wildfires of 10 acres or more within 100 miles' };
+
+function EventItem({ event }: { event: LiveEvent }) {
+  return (
+    <Item
+      icon={ICON[event.source]} title={event.title} detail={`${event.detail}. ${event.title.includes('arthquake') ? '' : 'Started '}${formatAge(event.at)}`}
+      onPress={() => router.push({ pathname: '/briefing/[id]', params: { id: event.id } })}
+    />
+  );
+}
+
 export default function BriefingScreen() {
   const settings = useSettings();
   const weather = useLive(getWeather);
+  const feeds = useLive(getFeeds);
   const gaps = useLive(() => planGaps(listPlans()));
   const checkIns = useLive(listCheckIns);
-  const [result, setResult] = useState<Refreshed | null>(null);
+  const [result, setResult] = useState<Checked | null>(null);
   const [busy, setBusy] = useState(false);
 
   const refresh = async (ask: boolean) => {
     setBusy(true);
-    setResult(await refreshWeather(ask));
+    setResult(await refreshBriefing(ask));
     setBusy(false);
   };
   useEffect(() => {
-    if (!settings.weather) return;
     let open = true;
-    void refreshWeather(false).then((r) => open && setResult(r));
+    void refreshBriefing(false).then((r) => open && setResult(r));
     return () => {
       open = false;
     };
-  }, [settings.weather]);
+  }, [settings.weather, settings.quakes, settings.fires, settings.world]);
 
-  const problem = settings.weather && result && result !== 'ok' ? result : null;
+  const problem = !result ? null : !result.located ? 'no-location' : result.weather && result.weather !== 'ok' ? result.weather : null;
+  const near = (['quakes', 'fires'] as const).filter((k) => settings[k] && feeds[k]);
+  const world = settings.world ? feeds.world : undefined;
+  const failed = result?.failed.filter((k) => settings[k]) ?? [];
   const alerts = settings.weather ? weather?.alerts.filter((a) => !a.ends || Date.parse(a.ends) > (weather?.at ?? 0)) ?? [] : [];
-  const nothing = !alerts.length && !(settings.weather && weather) && !checkIns.length && !(settings.planGaps && gaps.length) && !problem;
+  const nothing = !alerts.length && !near.length && !world && !failed.length && !(settings.weather && weather) && !checkIns.length && !(settings.planGaps && gaps.length) && !problem;
   return (
     <TabPage
       title="Briefing" expression={alerts.length ? 'attention' : 'calm'}
@@ -70,9 +87,29 @@ export default function BriefingScreen() {
           onPress={() => router.push({ pathname: '/briefing/[id]', params: { id: 'forecast' } })}
         />
       ) : null}
+      {near.map((k) => {
+        const feed = feeds[k]!;
+        return feed.items.length
+          ? feed.items.slice(0, 5).map((e) => <EventItem key={e.id} event={e} />)
+          : <T key={k} variant="secondary" color={Colors.textSecondary}>{`${QUIET[k]}, checked ${formatAge(feed.at)}.`}</T>;
+      })}
+      {failed.length ? (
+        <T variant="secondary" color={Colors.red}>
+          {`I couldn't check ${failed.map((k) => NAME[k]).join(' or ')} just now.${failed.some((k) => feeds[k]) ? ' Showing the last copy I saved.' : ''} Pull down to try again.`}
+        </T>
+      ) : null}
       {checkIns.map((c) => <Item key={c.id} icon={Clock} title={c.question} detail={`Check-in, ${formatWhen(c.at)}`} onPress={() => router.push(`/check-in/${c.id}`)} />)}
       {settings.planGaps ? gaps.map((g) => <Item key={g.id} icon={SquareCheckBig} title={g.title} detail={g.detail} onPress={() => router.push(`/plans/${g.id}`)} />) : null}
-      {nothing ? <Empty icon={CloudSun} title="Nothing to report" detail="Weather alerts, check-ins and unfinished plans show here." /> : null}
+      {world ? (
+        <>
+          <T variant="heading" accessibilityRole="header">Around the world</T>
+          <T variant="caption" color={Colors.textSecondary}>
+            {`${world.items.length ? 'Major disasters in the past two weeks' : 'No orange or red alerts in the past two weeks'} from GDACS, checked ${formatAge(world.at)}`}
+          </T>
+          {world.items.map((e) => <EventItem key={e.id} event={e} />)}
+        </>
+      ) : null}
+      {nothing ? <Empty icon={CloudSun} title="Nothing to report" detail="Alerts, live events, check-ins and unfinished plans show here." /> : null}
     </TabPage>
   );
 }

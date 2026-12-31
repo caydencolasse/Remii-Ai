@@ -32,7 +32,29 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-sqlite",
+      "expo-sharing",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Remii uses the microphone when you tap to talk."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Remii adds your location to an SOS text and checks weather alerts near you."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Remii uses the camera when you take a photo to ask about.",
+          "photosPermission": "Remii opens the photos you choose to ask about."
+        }
+      ],
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -1,5 +1,14 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { router } from 'expo-router';
+
+import { ContactsForm } from '@/components/contacts-form';
+import { Button, Page } from '@/components/ui';
 
 export default function WelcomeContactsScreen() {
-  return <PlaceholderScreen title="Emergency contacts" route="/welcome/contacts" mockup={undefined} phase={2} />;
+  return (
+    <Page
+      title="Who should we text?" intro="In an emergency, Remii opens a text to these people with your location. You press send. Saved only on this phone."
+      footer={<Button title="Continue" onPress={() => router.push('/welcome/household')} />}>
+      <ContactsForm />
+    </Page>
+  );
 }

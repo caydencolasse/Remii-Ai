@@ -1,5 +1,6 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { AboutYou } from '@/components/about-you';
+import { Page } from '@/components/ui';
 
-export default function RemiiAboutYouScreen() {
-  return <PlaceholderScreen title="Remii: about you" route="/remii/about-you" mockup={'docs/screens/ProfileIdentity.png'} phase={3} />;
+export default function AboutYouScreen() {
+  return <Page title="About you"><AboutYou /></Page>;
 }

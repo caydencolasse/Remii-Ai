@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { MessageCircle, Trash2 } from 'lucide-react-native';
+import { Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert } from 'react-native';
 
@@ -44,7 +44,7 @@ export default function HistoryScreen() {
             />
           ))}
         </Card>
-      ) : <Empty icon={MessageCircle} title={search ? 'No matches' : 'No conversations yet'} detail="Your chats are saved on this phone." />}
+      ) : <Empty icon="chat" title={search ? 'No matches' : 'No conversations yet'} detail="Your chats are saved on this phone." />}
     </Page>
   );
 }

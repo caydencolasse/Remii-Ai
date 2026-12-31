@@ -25,6 +25,7 @@ trace.
 | `src/app/` | Routes (Expo Router). One file per screen |
 | `src/constants/theme.ts` | Colours, spacing, type sizes. Use these, never raw hex values in screens |
 | `src/constants/routes.ts` | List of all routes. A test checks it matches `src/app` |
+| `assets/icons/clay/` | The 3D clay icon set, 288 px with a clear background |
 | `assets/remii/` | Remii character renders and logos |
 | `content/guides/` | Guides Remii answers from offline |
 | `watch/` | Notes for the native Apple Watch app (Phase 5) |
@@ -89,10 +90,15 @@ Values are in `src/constants/theme.ts`. The design references in `docs/screens`
 are the source of truth.
 
 - **Brand gradient** (`Gradients.brand`, #EA0437 to #1B1B1B, top-left to
-  bottom-right): primary buttons, SOS and Call 911, step numbers, activity
-  icons, the Household card, Remii's speech bubble on the share card.
+  bottom-right): primary buttons, SOS and Call 911, step numbers,
+  the Household card, Remii's speech bubble on the share card.
 - **User gradient** (`Gradients.user`, blue to #1B1B1B): the user's own chat
   bubbles and the Memory card.
+- **Clay icons**: every picture icon (alerts, events, plans, settings, empty
+  states) is a 3D clay icon from `assets/icons/clay/`, shown with `ClayIcon` or
+  the `icon` prop of `Item`, `Row`, `Empty` and `Page`. Names are in
+  `src/constants/clay-icons.ts`. Alerts pick theirs in `src/lib/event-icon.ts`.
+  The nav bar, small controls and icons inside red buttons stay flat (Lucide).
 - Secondary buttons are light: white or `chip` with ink text.
 - Remii's avatar is `assets/remii/avatar-<expression>.jpg`: full body on white
   inside a circle, with space between Remii and the frame.

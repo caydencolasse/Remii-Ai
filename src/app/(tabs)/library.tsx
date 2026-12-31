@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import { BookOpen, FileText } from 'lucide-react-native';
 import { useState } from 'react';
 
 import { AddFileButton } from '@/components/add-file-button';
@@ -25,13 +24,13 @@ export default function LibraryScreen() {
           <T color={Colors.textSecondary}>{`${total} ${total === 1 ? 'guide' : 'guides'} on this phone. Remii can answer from them with no signal.`}</T>
           {GUIDES.map((g) => (
             <Item
-              key={g.id} icon={BookOpen} title={g.title} detail={`${g.steps.length} steps`} tag={g.reviewed ? null : <DraftTag />}
+              key={g.id} icon="guide" title={g.title} detail={`${g.steps.length} steps`} tag={g.reviewed ? null : <DraftTag />}
               onPress={() => router.push(`/library/${g.id}`)}
             />
           ))}
           {files.map((f) => (
             <Item
-              key={f.id} icon={FileText} title={f.title} detail={`${f.kind === 'pdf' ? 'PDF' : 'Note'}, added ${formatDay(f.created_at).toLowerCase()}`}
+              key={f.id} icon="document" title={f.title} detail={`${f.kind === 'pdf' ? 'PDF' : 'Note'}, added ${formatDay(f.created_at).toLowerCase()}`}
               onPress={() => router.push(`/library/${f.id}`)}
             />
           ))}

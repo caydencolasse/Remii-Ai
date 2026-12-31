@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Brain, FileText, Trash2 } from 'lucide-react-native';
+import { Trash2 } from 'lucide-react-native';
 import { Alert } from 'react-native';
 
 import { AddFileButton } from '@/components/add-file-button';
@@ -31,7 +31,7 @@ export default function MemoryScreen() {
         <Card>
           {files.map((f, i) => (
             <Row
-              key={f.id} icon={FileText} title={f.title} detail={`${f.kind === 'pdf' ? 'PDF' : 'Note'}, added ${formatDay(f.created_at).toLowerCase()}`}
+              key={f.id} icon="document" title={f.title} detail={`${f.kind === 'pdf' ? 'PDF' : 'Note'}, added ${formatDay(f.created_at).toLowerCase()}`}
               last={i === files.length - 1} onPress={() => router.push(`/library/${f.id}`)}
               right={<IconButton icon={Trash2} label={`Remove ${f.title}`} tone="none" onPress={() => remove(f)} />}
             />
@@ -49,7 +49,7 @@ export default function MemoryScreen() {
             />
           ))}
         </Card>
-      ) : <Empty icon={Brain} title="Nothing remembered yet" detail="Tell Remii something like: remember that we meet at the library." />}
+      ) : <Empty icon="memory" title="Nothing remembered yet" detail="Tell Remii something like: remember that we meet at the library." />}
     </Page>
   );
 }

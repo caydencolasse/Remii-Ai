@@ -1,10 +1,11 @@
 import * as Clipboard from 'expo-clipboard';
-import { Link, Mail, MessageCircle, Share2, type LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
-import { Linking, Share, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, Share, StyleSheet, View } from 'react-native';
 
+import { ClayIcon } from '@/components/clay-icon';
 import { Body } from '@/components/remii';
-import { Gradient, IconButton, Page, T } from '@/components/ui';
+import { Gradient, Page, T } from '@/components/ui';
+import type { ClayName } from '@/constants/clay-icons';
 import { Colors, Radius, Spacing } from '@/constants/theme';
 
 const LINK = 'https://remii.ai';
@@ -13,11 +14,11 @@ const encoded = encodeURIComponent(`${WORDS} ${LINK}`);
 
 export default function ShareRemiiScreen() {
   const [copied, setCopied] = useState(false);
-  const ways: [LucideIcon, string, () => Promise<unknown>][] = [
-    [Share2, 'Share', () => Share.share({ message: `${WORDS} ${LINK}` })],
-    [MessageCircle, 'Messages', () => Linking.openURL(`sms:&body=${encoded}`)],
-    [Mail, 'Email', () => Linking.openURL(`mailto:?subject=Remii&body=${encoded}`)],
-    [Link, copied ? 'Copied' : 'Copy link', async () => { await Clipboard.setStringAsync(LINK); setCopied(true); }],
+  const ways: [ClayName, string, () => Promise<unknown>][] = [
+    ['share', 'Share', () => Share.share({ message: `${WORDS} ${LINK}` })],
+    ['chat', 'Messages', () => Linking.openURL(`sms:&body=${encoded}`)],
+    ['mail', 'Email', () => Linking.openURL(`mailto:?subject=Remii&body=${encoded}`)],
+    ['link', copied ? 'Copied' : 'Copy link', async () => { await Clipboard.setStringAsync(LINK); setCopied(true); }],
   ];
   return (
     <Page title="Share Remii">
@@ -29,10 +30,12 @@ export default function ShareRemiiScreen() {
       </View>
       <View style={styles.ways}>
         {ways.map(([icon, title, act], i) => (
-          <View key={i} style={styles.way}>
-            <IconButton icon={icon} label={title} size={56} onPress={() => void act().catch(() => undefined)} />
+          <Pressable
+            key={i} accessibilityRole="button" onPress={() => void act().catch(() => undefined)}
+            style={({ pressed }) => [styles.way, pressed && styles.pressed]}>
+            <ClayIcon name={icon} size={56} />
             <T variant="caption">{title}</T>
-          </View>
+          </Pressable>
         ))}
       </View>
     </Page>
@@ -44,4 +47,5 @@ const styles = StyleSheet.create({
   bubble: { borderRadius: Radius.bubble, padding: Spacing.lg },
   ways: { flexDirection: 'row', justifyContent: 'space-between' },
   way: { alignItems: 'center', gap: Spacing.sm, minWidth: 72 },
+  pressed: { opacity: 0.7 },
 });

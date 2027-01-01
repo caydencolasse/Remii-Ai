@@ -50,9 +50,9 @@ Route names are the paths the app's router will use (Expo Router file names).
 
 | Route / state | Screen | Notes | Status |
 | --- | --- | --- | --- |
-| `/briefing` | Briefing feed | Local alerts, seasonal reminders, items tied to the user's plans *(online, last copy kept offline)* | [M] Briefing |
+| `/briefing` | Briefing feed | Local weather alerts, earthquakes and wildfires nearby, major disasters worldwide, local events near a town the user typed (off by default), items tied to the user's plans *(online, last copy kept offline)* | [M] Briefing |
 | `/briefing/[id]` | Briefing item | Full item with sources; Discuss opens Chat with the item attached | [ ] |
-| `/briefing/settings` | What Remii watches | Region, alert types, quiet hours | [ ] |
+| `/briefing/settings` | What Remii watches | Alert types, town for local events, quiet hours | [ ] |
 
 #### Tab 3 — Ideas `/ideas`
 
@@ -95,7 +95,7 @@ Route names are the paths the app's router will use (Expo Router file names).
 | `/remii/browser` | Browser | Live view of pages Remii opens *(online)* | [M] Remii profile — browser |
 | `/remii/about-you` | About you | Household and Memory cards; read, edit, erase | [M] Remii profile — about you |
 | `/remii/about-you/household` | Household | People, vehicle, medical notes, emergency contacts | [ ] |
-| `/remii/about-you/memory` | Memory | List of what Remii remembers, each item deletable | [ ] |
+| `/remii/about-you/memory` | Memory | List of what Remii remembers and the files the user added, each item deletable; add a file from iCloud Drive, Google Drive or the phone | [ ] |
 | `/remii/email` | Email | Give Remii its own address *(online)* | [M] Remii profile — email |
 | `/remii` + edit menu | Edit Remii | Change expression, edit name, change voice | [M] Remii profile — edit menu |
 | `/remii/share` | Share Remii | Invite card and share targets | [M] Share Remii |

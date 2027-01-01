@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import { Clock } from 'lucide-react-native';
 import { useState } from 'react';
 
 import { CheckInSheet } from '@/components/check-in-sheet';
@@ -18,7 +17,7 @@ export default function CheckInsScreen() {
         <Card>
           {checkIns.map((c, i) => (
             <Row
-              key={c.id} icon={Clock} title={c.question} last={i === checkIns.length - 1} onPress={() => router.push(`/check-in/${c.id}`)}
+              key={c.id} icon="clock" title={c.question} last={i === checkIns.length - 1} onPress={() => router.push(`/check-in/${c.id}`)}
               detail={`${formatWhen(c.at)}${c.notification_id ? '' : '. Notifications were off'}`}
             />
           ))}

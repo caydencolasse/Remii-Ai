@@ -1,20 +1,21 @@
 import { router } from 'expo-router';
-import { Car, ChevronRight, Home, Mountain, Users, type LucideIcon } from 'lucide-react-native';
+import { ChevronRight } from 'lucide-react-native';
 import { useState } from 'react';
 
 import { Avatar } from '@/components/remii';
 import { TabPage } from '@/components/tab-page';
 import { Button, Item, Sheet, T } from '@/components/ui';
+import type { ClayName } from '@/constants/clay-icons';
 import { Colors } from '@/constants/theme';
 import { ask } from '@/lib/ask';
 import { useLive } from '@/lib/db';
 import { createPlan, listPlans, planStatus, type Area } from '@/lib/store/plans';
 
-const AREAS: Record<Area, { icon: LucideIcon; name: string; detail: string; about: string }> = {
-  home: { icon: Home, name: 'Home', detail: 'Outages, water, supplies, getting out', about: 'what you have at home and who lives there' },
-  vehicle: { icon: Car, name: 'Vehicle', detail: 'Car kit, winter driving, breakdowns', about: "what's in your car and where you drive" },
-  family: { icon: Users, name: 'Family', detail: 'Meeting point, phone numbers, school pickup', about: 'who is in your family and where you would meet' },
-  outdoors: { icon: Mountain, name: 'Outdoors', detail: 'Hikes, camping, off-road trips', about: 'where you go and what you carry' },
+const AREAS: Record<Area, { icon: ClayName; name: string; detail: string; about: string }> = {
+  home: { icon: 'home', name: 'Home', detail: 'Outages, water, supplies, getting out', about: 'what you have at home and who lives there' },
+  vehicle: { icon: 'car', name: 'Vehicle', detail: 'Car kit, winter driving, breakdowns', about: "what's in your car and where you drive" },
+  family: { icon: 'family', name: 'Family', detail: 'Meeting point, phone numbers, school pickup', about: 'who is in your family and where you would meet' },
+  outdoors: { icon: 'outdoors', name: 'Outdoors', detail: 'Hikes, camping, off-road trips', about: 'where you go and what you carry' },
 };
 
 export default function PlansScreen() {

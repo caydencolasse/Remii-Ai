@@ -1,5 +1,7 @@
-import { findPlace } from '@/lib/sos';
-import { getValue, setValue } from '@/lib/store/kv';
+import { refreshEvents, type EventSource } from '@/lib/events';
+import { list, obj, str } from '@/lib/json';
+import { findPlace, type Place } from '@/lib/sos';
+import { getSettings, getValue, setValue } from '@/lib/store/kv';
 import { planStatus, type Plan } from '@/lib/store/plans';
 
 export type WeatherAlert = {
@@ -7,11 +9,6 @@ export type WeatherAlert = {
 };
 export type Forecast = { name: string; summary: string; detail: string };
 export type Weather = { place: string; at: number; alerts: WeatherAlert[]; forecast: Forecast[] };
-
-type Json = Record<string, unknown>;
-const obj = (v: unknown): Json => (v && typeof v === 'object' ? (v as Json) : {});
-const list = (v: unknown): Json[] => (Array.isArray(v) ? v.map(obj) : []);
-const str = (v: unknown) => (typeof v === 'string' ? v : '');
 
 const RANK = ['Extreme', 'Severe', 'Moderate', 'Minor'];
 const rank = (s: string) => (RANK.indexOf(s) + RANK.length + 1) % (RANK.length + 1);
@@ -48,8 +45,7 @@ export const getWeather = () => getValue<Weather | null>('weather', null);
 export type Refreshed = 'ok' | 'no-location' | 'outside-us' | 'failed';
 
 /** Gets alerts and the forecast for a rounded location, and keeps the last copy. */
-export async function refreshWeather(ask: boolean): Promise<Refreshed> {
-  const place = await findPlace(12_000, ask);
+async function refreshWeather(place: Place | null): Promise<Refreshed> {
   if (!place) return 'no-location';
   // Two decimals is about a kilometre: enough for a forecast, not an address.
   const point = `${place.latitude.toFixed(2)},${place.longitude.toFixed(2)}`;
@@ -72,6 +68,18 @@ export async function refreshWeather(ask: boolean): Promise<Refreshed> {
   } catch {
     return 'failed';
   }
+}
+
+export type Checked = { weather: Refreshed | null; located: boolean; failed: EventSource[] };
+
+/** Checks everything the person has turned on. Finds the location once, and only if something needs it. */
+export async function refreshBriefing(ask: boolean): Promise<Checked> {
+  const s = getSettings();
+  const sources = (['quakes', 'fires', 'world'] as const).filter((k) => s[k]);
+  const needsPlace = s.weather || s.quakes || s.fires;
+  const place = needsPlace ? await findPlace(12_000, ask) : null;
+  const [weather, failed] = await Promise.all([s.weather ? refreshWeather(place) : null, refreshEvents(sources, place)]);
+  return { weather, located: !needsPlace || place !== null, failed };
 }
 
 export type PlanGap = { id: string; title: string; detail: string };

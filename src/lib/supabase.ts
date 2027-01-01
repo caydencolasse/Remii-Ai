@@ -5,7 +5,7 @@ import { fetch as expoFetch } from 'expo/fetch';
 import { AppState, Platform } from 'react-native';
 import { useEffect, useState } from 'react';
 
-import type { ChatBody, ServerReply } from '../../supabase/functions/remii/logic';
+import type { ChatBody, EventsBody, LocalEvent, ServerReply } from '../../supabase/functions/remii/logic';
 import { ServerError } from '@/lib/answer';
 
 // Both values are public by design. The database's access rules protect the
@@ -34,7 +34,7 @@ export function useSession(): Session | null | undefined {
   return session;
 }
 
-type ServerAction = 'chat' | 'transcribe' | 'extract' | 'status' | 'delete_account';
+type ServerAction = 'chat' | 'transcribe' | 'extract' | 'events' | 'status' | 'delete_account';
 
 async function call<T>(action: ServerAction, body?: string | FormData, timeout = 90_000): Promise<T> {
   const { data } = await supabase.auth.getSession();
@@ -70,6 +70,7 @@ export const server = {
   chat: (body: ChatBody) => call<ServerReply>('chat', JSON.stringify(body)),
   transcribe: async (file: Blob) => (await call<{ text: string }>('transcribe', withFile(file, 'speech.m4a'))).text,
   extractPdf: (file: Blob, name: string) => call<{ pages: number; text: string[] }>('extract', withFile(file, name)),
+  events: async (body: EventsBody) => (await call<{ events: LocalEvent[] }>('events', JSON.stringify(body), 120_000)).events,
   status: () => call<{ ai: boolean }>('status', undefined, 10_000),
   deleteAccount: () => call<{ ok: true }>('delete_account'),
 };

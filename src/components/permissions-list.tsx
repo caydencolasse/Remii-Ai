@@ -1,31 +1,31 @@
 import { AudioModule } from 'expo-audio';
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
-import { Bell, Camera, MapPin, Mic, type LucideIcon } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, Linking } from 'react-native';
 
 import { Button, Card, Row, T } from '@/components/ui';
+import type { ClayName } from '@/constants/clay-icons';
 import { Colors } from '@/constants/theme';
 import { notificationsAllowed, requestNotifications } from '@/lib/check-ins';
 
 type Key = 'notifications' | 'location' | 'microphone' | 'camera';
-const LIST: Record<Key, { icon: LucideIcon; title: string; detail: string; get: () => Promise<boolean>; ask: () => Promise<boolean> }> = {
+const LIST: Record<Key, { icon: ClayName; title: string; detail: string; get: () => Promise<boolean>; ask: () => Promise<boolean> }> = {
   notifications: {
-    icon: Bell, title: 'Notifications', detail: 'So check-ins can reach you', get: notificationsAllowed, ask: requestNotifications,
+    icon: 'bell', title: 'Notifications', detail: 'So check-ins can reach you', get: notificationsAllowed, ask: requestNotifications,
   },
   location: {
-    icon: MapPin, title: 'Location', detail: 'For your SOS text and local weather alerts',
+    icon: 'pin', title: 'Location', detail: 'For your SOS text and alerts near you',
     get: async () => (await Location.getForegroundPermissionsAsync()).granted,
     ask: async () => (await Location.requestForegroundPermissionsAsync()).granted,
   },
   microphone: {
-    icon: Mic, title: 'Microphone', detail: 'To talk to Remii instead of typing',
+    icon: 'microphone', title: 'Microphone', detail: 'To talk to Remii instead of typing',
     get: async () => (await AudioModule.getRecordingPermissionsAsync()).granted,
     ask: async () => (await AudioModule.requestRecordingPermissionsAsync()).granted,
   },
   camera: {
-    icon: Camera, title: 'Camera', detail: 'To ask about something you can see',
+    icon: 'camera', title: 'Camera', detail: 'To ask about something you can see',
     get: async () => (await ImagePicker.getCameraPermissionsAsync()).granted,
     ask: async () => (await ImagePicker.requestCameraPermissionsAsync()).granted,
   },

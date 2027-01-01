@@ -7,6 +7,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ClayIcon } from '@/components/clay-icon';
+import type { ClayName } from '@/constants/clay-icons';
 import { Colors, Gradients, Radius, Spacing, TouchTarget, Type } from '@/constants/theme';
 
 export const TextScale = createContext(1);
@@ -90,12 +92,12 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
-export function Row({ icon: Icon, title, detail, right, onPress, last }: {
-  icon?: LucideIcon; title: string; detail?: string; right?: ReactNode; onPress?: () => void; last?: boolean;
+export function Row({ icon, title, detail, right, onPress, last }: {
+  icon?: ClayName; title: string; detail?: string; right?: ReactNode; onPress?: () => void; last?: boolean;
 }) {
   const text = (
     <>
-      {Icon && <Icon size={20} color={Colors.ink} />}
+      {icon && <ClayIcon name={icon} size={36} />}
       <View style={styles.fill}>
         <T variant="bodyStrong">{title}</T>
         {detail ? <T variant="secondary" color={Colors.textSecondary}>{detail}</T> : null}
@@ -141,13 +143,14 @@ export function Field({ label, hint, style, ...rest }: TextInputProps & { label:
 }
 
 /** A scrolling page with a title, used by every screen that is not a tab. */
-export function Page({ title, intro, children, footer }: { title?: string; intro?: string; children: ReactNode; footer?: ReactNode }) {
+export function Page({ icon, title, intro, children, footer }: { icon?: ClayName; title?: string; intro?: string; children: ReactNode; footer?: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
     <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={insets.top + 44}>
       <ScrollView
         contentContainerStyle={[styles.pageContent, { paddingBottom: insets.bottom + Spacing.xxl }]}
         keyboardShouldPersistTaps="handled">
+        {icon ? <ClayIcon name={icon} size={96} /> : null}
         {title ? <T variant="title" accessibilityRole="header">{title}</T> : null}
         {intro ? <T color={Colors.textSecondary}>{intro}</T> : null}
         {children}
@@ -171,10 +174,10 @@ export function Sheet({ visible, onClose, children }: { visible: boolean; onClos
   );
 }
 
-export function Empty({ icon: Icon, title, detail, children }: { icon: LucideIcon; title: string; detail: string; children?: ReactNode }) {
+export function Empty({ icon, title, detail, children }: { icon: ClayName; title: string; detail: string; children?: ReactNode }) {
   return (
     <View style={styles.empty}>
-      <Icon size={44} color={Colors.textSecondary} strokeWidth={1.75} />
+      <ClayIcon name={icon} size={96} />
       <T variant="heading" center>{title}</T>
       <T color={Colors.textSecondary} center>{detail}</T>
       {children}
@@ -196,13 +199,13 @@ export function Segments<K extends string>({ value, options, onChange }: { value
   );
 }
 
-/** One line in a tab's list: an icon tile, a title and a detail. */
-export function Item({ icon: Icon, title, detail, onPress, tag, right }: {
-  icon: LucideIcon; title: string; detail?: string; onPress: () => void; tag?: ReactNode; right?: ReactNode;
+/** One line in a tab's list: a clay icon, a title and a detail. */
+export function Item({ icon, title, detail, onPress, tag, right }: {
+  icon: ClayName; title: string; detail?: string; onPress: () => void; tag?: ReactNode; right?: ReactNode;
 }) {
   return (
     <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.item, pressed && styles.pressed]}>
-      <View style={styles.tile}><Icon size={20} color={Colors.ink} /></View>
+      <ClayIcon name={icon} size={48} />
       <View style={[styles.fill, styles.itemText]}>
         <T variant="heading">{title}</T>
         {detail ? <T variant="secondary" color={Colors.textSecondary}>{detail}</T> : null}
@@ -261,6 +264,5 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.line,
   },
   itemText: { gap: Spacing.xs },
-  tile: { width: 40, height: 40, borderRadius: Spacing.md, backgroundColor: Colors.chip, alignItems: 'center', justifyContent: 'center' },
   draft: { alignSelf: 'flex-start', backgroundColor: Colors.redTint, borderRadius: Radius.pill, paddingHorizontal: Spacing.md, paddingVertical: Spacing.xs },
 });

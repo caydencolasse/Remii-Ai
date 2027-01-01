@@ -7,6 +7,8 @@ const SENT = [
   'Remii asks OpenAI not to store it. OpenAI may still keep it for a short time to check for abuse.',
   'Voice recordings and PDFs go through the server once to be turned into text. The server does not keep them.',
   'Weather checks send a rounded location to the US National Weather Service.',
+  'Earthquake, wildfire and disaster lists are downloaded whole and matched to your location on this phone. Your location is not sent for them.',
+  'If you turn on local events, the town you typed goes to the Remii server and OpenAI when Briefing opens, at most once a day, or when you pull it down to refresh. Your exact location does not.',
   'The server keeps your email and how many questions you asked each day, not what you asked.',
 ];
 

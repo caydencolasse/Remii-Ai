@@ -43,7 +43,7 @@ export default function AlertContactsScreen() {
       <Button icon={MessageSquare} title={result ? 'Open the text again' : 'Open the text'} onPress={() => void text()} disabled={!contacts.length} />
       <Card>
         {contacts.map((c, i) => (
-          <Row key={c.id} icon={Phone} title={`Call ${c.name}`} detail={c.phone} last={i === contacts.length - 1} onPress={() => void dial(c.phone)} />
+          <Row key={c.id} icon="phone" title={`Call ${c.name}`} detail={c.phone} last={i === contacts.length - 1} onPress={() => void dial(c.phone)} />
         ))}
         {contacts.length ? null : <Row title="Add an emergency contact" last onPress={() => router.push('/settings/contacts')} />}
       </Card>
